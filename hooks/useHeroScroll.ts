@@ -11,7 +11,8 @@ export function useHeroScroll(ref: React.RefObject<HTMLElement | null>) {
 
     const onScroll = () => {
       const rect = el.getBoundingClientRect();
-      const total = el.offsetHeight - window.innerHeight;
+      const sticky = el.firstElementChild as HTMLElement | null;
+      const total = el.offsetHeight - (sticky?.offsetHeight ?? window.innerHeight);
       if (total <= 0) {
         setProgress(0);
         return;

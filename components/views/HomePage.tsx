@@ -6,6 +6,7 @@ import type { Lang, Route, Project } from '@/lib/types';
 import { COPY } from '@/lib/data';
 import { useHeroScroll } from '@/hooks/useHeroScroll';
 import { useInView } from '@/hooks/useInView';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import Ticker from '@/components/Ticker';
 import IdeaLatenteLine from '@/components/IdeaLatenteLine';
 
@@ -15,11 +16,12 @@ interface HomePageProps {
   projects: Project[];
 }
 
-export default function HomePage({ lang }: HomePageProps) {
+export default function HomePage({ lang, setRoute }: HomePageProps) {
   const t = COPY[lang].home;
   const heroRef = useRef<HTMLElement>(null);
   const progress = useHeroScroll(heroRef);
   const [darkRef, isDark] = useInView({ threshold: 0.2 });
+  const isMobile = useMediaQuery('(max-width: 720px)');
   const videoRef = useRef<HTMLVideoElement>(null);
   const videoSectionRef = useRef<HTMLElement>(null);
 
@@ -39,13 +41,13 @@ export default function HomePage({ lang }: HomePageProps) {
     );
     io.observe(section);
     return () => io.disconnect();
-  }, []);
+  }, [isMobile]);
 
   const bgScale = 1 + progress * 0.15;
   const logoOpacity = 1 - Math.min(progress / 0.5, 1);
   const logoY = progress * -80;
   const overlayOpacity = 0.1 + progress * 0.75;
-  const heroFade = Math.max(0, Math.min((progress - 0.8) / 0.2, 1));
+  const heroFade = Math.max(0, Math.min((progress - 0.25) / 0.25, 1));
 
   return (
     <div className="home route-enter">
@@ -60,18 +62,21 @@ export default function HomePage({ lang }: HomePageProps) {
             className="home-hero__bg"
             style={{ transform: `scale(${bgScale})` }}
           >
-            <video
-              className="home-hero__video"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster="/assets/home/cabecera-prov.webp"
-              aria-label="Latente studio"
-            >
-              <source src="/assets/home/cabecera.mp4" type="video/mp4" />
-            </video>
+            {isMobile !== null && (
+              <video
+                key={isMobile ? 'm' : 'd'}
+                className="home-hero__video"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster={isMobile ? undefined : '/assets/home/cabecera-prov.webp'}
+                aria-label="Latente studio"
+              >
+                <source src={isMobile ? '/assets/home/cabecera-movil.mp4' : '/assets/home/cabecera.mp4'} type="video/mp4" />
+              </video>
+            )}
           </div>
 
           <div
@@ -99,24 +104,38 @@ export default function HomePage({ lang }: HomePageProps) {
           <div
             className="home-hero__fade"
             style={{ opacity: heroFade }}
-          />
+          >
+            <p
+              className="home-hero__statement"
+              style={{ transform: `translateY(${(1 - heroFade) * 24}px)` }}
+            >
+              {t.statement.split(/(\{\{.*?\}\}|\[\[.*?\]\])/).map((seg, i) =>
+                seg.startsWith('{{') ? <strong key={i} className="home-hero__semi">{seg.slice(2, -2)}</strong>
+                : seg.startsWith('[[') ? <em key={i} className="home-hero__big">{seg.slice(2, -2)}</em>
+                : seg
+              )}
+            </p>
+          </div>
         </div>
       </section>
 
       {/* VIDEO — restarts from the beginning every time it scrolls into view */}
       <section ref={videoSectionRef} className="home-video">
         <div className="home-video__inner">
-          <video
-            ref={videoRef}
-            className="home-video__player"
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-label="Latente — intro"
-          >
-            <source src="/assets/home/home.mp4" type="video/mp4" />
-          </video>
+          {isMobile !== null && (
+            <video
+              key={isMobile ? 'm' : 'd'}
+              ref={videoRef}
+              className="home-video__player"
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label="Latente — intro"
+            >
+              <source src={isMobile ? '/assets/home/home-movil.mp4' : '/assets/home/home.mp4'} type="video/mp4" />
+            </video>
+          )}
         </div>
       </section>
 
@@ -133,6 +152,12 @@ export default function HomePage({ lang }: HomePageProps) {
             <IdeaLatenteLine text="Idea Latente" folder="/assets/home/idea-latente-2" hoverColor="var(--lime)" />
             <IdeaLatenteLine text="Idea Latente" folder="/assets/home/idea-latente-3" hoverColor="var(--lavender-soft)" />
           </div>
+          <button
+            className="home-closing__cta"
+            onClick={() => { setRoute('work'); window.scrollTo({ top: 0 }); }}
+          >
+            {t.workCta}
+          </button>
         </div>
       </section>
     </div>
