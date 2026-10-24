@@ -37,7 +37,6 @@ export default function Footer({ setRoute, lang }: FooterProps) {
       </div>
       <div className="site-footer__bottom container">
         <span>{t.legal}</span>
-        <span>{t.location}</span>
       </div>
     </footer>
   );

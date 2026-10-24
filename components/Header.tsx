@@ -87,14 +87,24 @@ export default function Header({ route, setRoute, lang, setLang }: HeaderProps) 
 
       {/* Floating mascot menu */}
       <div className={`float-nav${scrolled ? ' is-on' : ''}${floatOpen ? ' is-open' : ''}`}>
-        <button
-          className="float-nav__bubble"
-          onClick={() => setFloatOpen((o) => !o)}
-          aria-label={floatOpen ? 'Cerrar menú' : 'Abrir menú'}
-          aria-expanded={floatOpen}
-        >
-          <FaceMascot size={42} color="var(--ink)" />
-        </button>
+        <div className="float-nav__head">
+          <button
+            className="float-nav__label"
+            onClick={() => setFloatOpen((o) => !o)}
+            tabIndex={-1}
+            aria-hidden="true"
+          >
+            {lang === 'es' ? 'Menú' : 'Menu'}
+          </button>
+          <button
+            className="float-nav__bubble"
+            onClick={() => setFloatOpen((o) => !o)}
+            aria-label={floatOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={floatOpen}
+          >
+            <FaceMascot size={42} color="var(--ink)" />
+          </button>
+        </div>
 
         <nav className="float-nav__panel" aria-hidden={!floatOpen}>
           {navItems.map((it) => (

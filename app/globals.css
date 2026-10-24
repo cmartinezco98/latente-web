@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap');
 
 /* ============================================
@@ -205,6 +205,8 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
 }
 .float-nav.is-on { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.float-nav__head { display: flex; align-items: center; gap: 10px; }
+.float-nav__label { display: none; }
 .float-nav__bubble {
   width: 72px; height: 72px; border-radius: 50%;
   background: var(--lime); display: grid; place-items: center;
@@ -213,6 +215,7 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
   box-shadow: 0 6px 24px rgba(0,0,0,0.18);
 }
 .float-nav__bubble:hover { transform: scale(1.06); }
+.float-nav__bubble svg { width: 50%; height: auto; display: block; }
 .float-nav.is-open .float-nav__bubble { background: var(--lavender); }
 .float-nav__panel {
   display: flex; align-items: center; gap: clamp(20px, 2.6vw, 40px);
@@ -267,6 +270,14 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
     transition: max-height 380ms var(--ease-out), opacity 280ms var(--ease-out), padding 380ms var(--ease-out);
   }
   .float-nav.is-open .float-nav__panel { max-height: 400px; padding: 18px 24px; }
+  .float-nav__label {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 20px;
+    border-radius: 999px; background: var(--lime); color: var(--ink);
+    font-size: 15px; font-weight: 500; letter-spacing: 0.01em;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+    transition: background 320ms var(--ease-out), transform 280ms var(--ease-out);
+  }
+  .float-nav.is-open .float-nav__label { background: var(--lavender); color: var(--paper); }
   .float-nav__lang {
     margin-left: 0; margin-top: 8px; padding-left: 0; padding-top: 8px;
     border-left: none; border-top: 1px solid rgba(255,255,255,0.2);
@@ -302,7 +313,7 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
 .home { background: var(--paper); }
 
 /* Hero — pinned parallax reveal */
-.home-hero { position: relative; height: 112vh; }
+.home-hero { position: relative; height: 140vh; }
 .home-hero__sticky {
   position: sticky; top: 0; height: 100vh;
   overflow: hidden; background: var(--ink);
@@ -330,12 +341,35 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
 .home-hero__logo { width: 100%; max-width: 1440px; height: auto; }
 .home-hero__fade {
   position: absolute; inset: 0; z-index: 3;
-  background: var(--paper); pointer-events: none;
+  background: var(--lime); color: var(--ink); pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
   transition: opacity 160ms var(--ease-out);
 }
+/* Mobile: two separate sections — the square hero video (corner to corner), then the green statement below it */
 @media (max-width: 720px) {
-  .home-hero { height: 112vh; }
+  .home-hero { height: auto; }
+  .home-hero__sticky { position: relative; height: auto; overflow: visible; background: var(--lime); }
+  .home-hero__sticky::before { content: ''; display: block; width: 100%; padding-top: 100%; }
+  .home-hero__bg { inset: 0 0 auto 0; height: 100vw; transform: none !important; }
+  .home-hero__overlay { display: none; }
+  .home-hero__logo-wrap {
+    inset: 0 0 auto 0; height: 100vw; opacity: 1 !important; transform: none !important;
+    padding-block-end: clamp(16px, 5vw, 32px); padding-inline: 20px;
+  }
+  .home-hero__fade {
+    position: relative; inset: auto; opacity: 1 !important;
+    padding: clamp(48px, 14vw, 80px) 0;
+  }
+  .home-hero__statement { transform: none !important; }
 }
+
+.home-hero__statement {
+  max-width: 1100px; padding-inline: clamp(20px, 4vw, 56px);
+  font-size: clamp(28px, 4.4vw, 64px); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em;
+  text-wrap: balance; margin: 0;
+}
+.home-hero__semi { font-weight: 600; }
+.home-hero__big { font-weight: 700; font-style: italic; font-size: 1.14em; line-height: 1; color: var(--lavender); }
 
 /* Intro video */
 .home-video { position: relative; z-index: 1; background: var(--paper); padding-block: clamp(12px, 2vw, 32px) clamp(32px, 5vw, 64px); }
@@ -344,6 +378,7 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
   width: 100%; height: auto; display: block;
   aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-2);
 }
+@media (max-width: 720px) { .home-video__player { aspect-ratio: 1 / 1; } }
 
 /* Dark zone — ticker + closing + footer, fades in on scroll */
 .home-dark-zone {
@@ -360,6 +395,25 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
   font-family: var(--font-sans); font-weight: 400; font-size: clamp(40px, 9vw, 140px);
   letter-spacing: -0.03em; line-height: 1.02; color: var(--paper);
   transition: color 220ms var(--ease-out);
+}
+/* "Conoce nuestro trabajo" */
+.home-closing__cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-top: clamp(40px, 4vw, 72px); padding: 18px 40px; border-radius: var(--r-pill);
+  background: var(--lavender); color: #FFFFFF;
+  font-size: clamp(16px, 1.3vw, 20px); font-weight: 500; letter-spacing: 0.01em;
+  transition: background 260ms var(--ease-out), color 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+.home-closing__cta:hover { background: var(--lime); color: var(--ink); transform: translateY(-2px); }
+.home-closing__cta:active { transform: scale(0.98); }
+@media (max-width: 720px) {
+  .home-closing__cta { margin-top: clamp(64px, 20vw, 100px); padding: 16px 32px; font-size: 16px; }
+}
+@media (max-width: 720px) {
+  /* Bigger black closing block on phones: the three lines span almost the full width */
+  .home-closing { padding-block: clamp(96px, 30vw, 160px); padding-inline: 12vw; }
+  .home-closing__lines { gap: 4px; }
+  .home-closing__line { font-size: 15vw; line-height: 1; }
 }
 .home-closing__line.is-hover {
   font-weight: 700; font-style: italic;
