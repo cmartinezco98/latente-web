@@ -5,7 +5,7 @@ export const COPY = {
     nav: {
       work: 'Portafolio',     workHint: 'Nuestro trabajo',
       services: 'Servicios',  servicesHint: 'Qué hacemos',
-      about: 'Nosotros',      aboutHint: 'Quiénes somos',
+      about: 'Nosotras',      aboutHint: 'Quiénes somos',
       contact: 'Contacto',    contactHint: 'Trabajemos juntos',
     },
     home: {
@@ -20,6 +20,8 @@ export const COPY = {
       manifesto2:         '. Algo que deja de ser intención y se vuelve realidad. Le damos vida a tus ideas.',
       featuredEyebrow:    'Proyectos seleccionados',
       featuredCta:        'Ver portafolio completo',
+      workCta:            'Conoce nuestro trabajo',
+      statement:          'Somos un estudio de diseño especializado en {{branding, fotografía, diseño editorial, diseño web, y creación de contenido}}, donde convertimos [[cualquier idea]] que puedas tener [[en una realidad.]]',
       tickerItems:        ['Branding', 'Fotografía', 'Web · Digital', 'Editorial', 'Social Media', 'Experiencias', 'Ilustración', 'Animación'],
     },
     portfolio: {
@@ -214,6 +216,12 @@ export const COPY = {
       heroTitle:     'Hagamos tu proyecto Latente.',
       heroCta:       'Déjanos tus datos',
       sub:           'Cuéntanos del proyecto. Respondemos en menos de 48 horas hábiles.',
+      legal: {
+        termsPrefix:   'He leído y acepto los',
+        termsLink:     'Términos y condiciones',
+        privacyPrefix: 'He leído y acepto la',
+        privacyLink:   'Política de privacidad',
+      },
       form: {
         name:     'Nombre',
         lastName: 'Apellidos',
@@ -257,7 +265,6 @@ export const COPY = {
     footer: {
       contact:  'Contacto',
       legal:    'Cookies · Términos · © Latente Estudio',
-      location: 'Bogotá / Medellín · CO',
     },
   },
   en: {
@@ -279,6 +286,8 @@ export const COPY = {
       manifesto2:         '. Something that stops being intention and becomes reality. We bring your ideas to life.',
       featuredEyebrow:    'Selected projects',
       featuredCta:        'See full portfolio',
+      workCta:            'See our work',
+      statement:          "We're a design studio specialized in {{branding, photography, editorial design, web design, and content creation}}, where we turn [[any idea]] you might have [[into a reality.]]",
       tickerItems:        ['Branding', 'Photography', 'Web · Digital', 'Editorial', 'Social Media', 'Experiences', 'Illustration', 'Animation'],
     },
     portfolio: {
@@ -473,6 +482,12 @@ export const COPY = {
       heroTitle:    "Let's make your project Latent.",
       heroCta:      'Leave us your details.',
       sub:          'Tell us about your project.',
+      legal: {
+        termsPrefix:   'I have read and accept the',
+        termsLink:     'Terms and conditions',
+        privacyPrefix: 'I have read and accept the',
+        privacyLink:   'Privacy policy',
+      },
       form: {
         name:     'First name',
         lastName: 'Last name',
@@ -516,9 +531,14 @@ export const COPY = {
     footer: {
       contact:  'Contact',
       legal:    'Cookies · Terms · © Latente Studio',
-      location: 'Bogotá / Medellín · CO',
     },
   },
+} as const;
+
+// Published legal documents linked from the contact/booking consent checkboxes.
+export const LEGAL_URLS = {
+  terms: 'https://example.com/terminos',
+  privacy: 'https://example.com/privacidad',
 } as const;
 
 // Country calling codes for the contact/booking forms; Colombia first as default.
@@ -565,7 +585,7 @@ export const PROJECTS: Project[] = [
       blocks: [
         { type: 'full', images: ['/assets/portfolio/entre-nubes/logo-lockup.webp'] },
         { type: 'pair', images: ['/assets/portfolio/entre-nubes/logo-cream.webp', '/assets/portfolio/entre-nubes/tote-bag.webp'] },
-        { type: 'pair', images: ['/assets/portfolio/entre-nubes/door-hanger.webp', '/assets/portfolio/entre-nubes/website-mockup.webp'] },
+        { type: 'pair', images: ['/assets/portfolio/entre-nubes/door-hanger.webp', '/assets/portfolio/entre-nubes/website-mockup.webp'], cols: [30, 70], keepHeight: true },
       ],
     },
   },
@@ -591,10 +611,18 @@ export const PROJECTS: Project[] = [
         ],
       },
       blocks: [
-        { type: 'full', images: ['/assets/portfolio/tanto-y-mas/1.webp'] },
-        { type: 'pair', images: ['/assets/portfolio/tanto-y-mas/2.webp', '/assets/portfolio/tanto-y-mas/3.webp'] },
-        { type: 'pair', images: ['/assets/portfolio/tanto-y-mas/4.webp', '/assets/portfolio/tanto-y-mas/5.webp'] },
-        { type: 'pair', images: ['/assets/portfolio/tanto-y-mas/6.webp', '/assets/portfolio/tanto-y-mas/7.webp'] },
+        { type: 'full', images: ['/assets/portfolio/tanto-y-mas/1.webp'], aspect: '5244/2192' },
+        {
+          type: 'duoStack',
+          images: ['/assets/portfolio/tanto-y-mas/2.webp', '/assets/portfolio/tanto-y-mas/3.webp', '/assets/portfolio/tanto-y-mas/4.webp'],
+          aspects: ['2472/3708', '2632/1752', '2640/1836'],
+        },
+        {
+          type: 'duoStack',
+          reverse: true,
+          images: ['/assets/portfolio/tanto-y-mas/7.webp', '/assets/portfolio/tanto-y-mas/5.webp', '/assets/portfolio/tanto-y-mas/6.webp'],
+          aspects: ['2459/3688', '2679/1786', '2679/1786'],
+        },
       ],
     },
   },
@@ -621,11 +649,11 @@ export const PROJECTS: Project[] = [
         ],
       },
       blocks: [
-        { type: 'triple', images: ['/assets/portfolio/enoteca-dani/1.webp', '/assets/portfolio/enoteca-dani/2.webp', '/assets/portfolio/enoteca-dani/3.webp'] },
-        { type: 'triple', images: ['/assets/portfolio/enoteca-dani/4.webp', '/assets/portfolio/enoteca-dani/5.webp', '/assets/portfolio/enoteca-dani/6.webp'] },
-        { type: 'full', images: ['/assets/portfolio/enoteca-dani/7.webp'] },
-        { type: 'pair', images: ['/assets/portfolio/enoteca-dani/8.webp', '/assets/portfolio/enoteca-dani/9.webp'] },
-        { type: 'pair', images: ['/assets/portfolio/enoteca-dani/10.webp', '/assets/portfolio/enoteca-dani/11.webp'] },
+        { type: 'triple', images: ['/assets/portfolio/enoteca-dani/1.webp', '/assets/portfolio/enoteca-dani/2.webp', '/assets/portfolio/enoteca-dani/3.webp'], aspects: ['1/1', '1/1', '1/1'] },
+        { type: 'triple', images: ['/assets/portfolio/enoteca-dani/4.webp', '/assets/portfolio/enoteca-dani/5.webp', '/assets/portfolio/enoteca-dani/6.webp'], aspects: ['1/1', '1/1', '1/1'] },
+        { type: 'full', images: ['/assets/portfolio/enoteca-dani/7.webp'], aspect: '5248/3508' },
+        { type: 'pair', images: ['/assets/portfolio/enoteca-dani/8.webp', '/assets/portfolio/enoteca-dani/9.webp'], aspects: ['2132/2124', '2984/2123'], cols: [2132, 2984] },
+        { type: 'pair', images: ['/assets/portfolio/enoteca-dani/10.webp', '/assets/portfolio/enoteca-dani/11.webp'], aspects: ['1/1', '1/1'] },
       ],
     },
   },
@@ -680,11 +708,19 @@ export const PROJECTS: Project[] = [
         ],
       },
       blocks: [
-        { type: 'triple', images: ['/assets/portfolio/guale/1.webp', '/assets/portfolio/guale/2.webp', '/assets/portfolio/guale/3.webp'] },
-        { type: 'full', images: ['/assets/portfolio/guale/4.webp'] },
-        { type: 'pair', images: ['/assets/portfolio/guale/5.webp', '/assets/portfolio/guale/9.webp'] },
-        { type: 'pair', images: ['/assets/portfolio/guale/6.webp', '/assets/portfolio/guale/7.webp'] },
-        { type: 'full', images: ['/assets/portfolio/guale/8.webp'] },
+        {
+          type: 'triple',
+          images: ['/assets/portfolio/guale/1.webp', '/assets/portfolio/guale/2.webp', '/assets/portfolio/guale/3.webp'],
+          aspects: ['1704/2210', '1713/2210', '1715/2210'],
+        },
+        { type: 'full', images: ['/assets/portfolio/guale/4.webp'], aspect: '5288/2480' },
+        {
+          type: 'duoStack',
+          images: ['/assets/portfolio/guale/5.webp', '/assets/portfolio/guale/6.webp', '/assets/portfolio/guale/7.webp'],
+          aspects: ['3336/3140', '1840/1488', '1836/1540'],
+        },
+        { type: 'full', images: ['/assets/portfolio/guale/8.webp'], aspect: '5292/2224' },
+        { type: 'full', images: ['/assets/portfolio/guale/9.webp'], aspect: '5292/3968' },
       ],
     },
   },
@@ -769,9 +805,9 @@ export const PROJECTS: Project[] = [
         ],
       },
       blocks: [
-        { type: 'pair', images: ['/assets/portfolio/guin-guino/1.webp', '/assets/portfolio/guin-guino/2.webp'] },
-        { type: 'pair', images: ['/assets/portfolio/guin-guino/3.webp', '/assets/portfolio/guin-guino/4.webp'] },
-        { type: 'full', images: ['/assets/portfolio/guin-guino/cabecera.webp'] },
+        { type: 'pair', images: ['/assets/portfolio/guin-guino/1.webp', '/assets/portfolio/guin-guino/2.webp'], aspects: ['3/4', '8/13'], cols: [55, 45] },
+        { type: 'pair', images: ['/assets/portfolio/guin-guino/3.webp', '/assets/portfolio/guin-guino/4.webp'], aspects: ['15/22', '15/22'] },
+        { type: 'full', images: ['/assets/portfolio/guin-guino/cabecera.webp'], aspect: '4/3' },
       ],
     },
   },
@@ -798,6 +834,7 @@ export const PROJECTS: Project[] = [
         ],
       },
       blocks: [
+        { type: 'full', images: ['/assets/portfolio/nuggets-fries/cabecera.webp'], aspect: '51/20' },
         { type: 'full', images: ['/assets/portfolio/nuggets-fries/1.webp'], aspect: '1327/884' },
         {
           type: 'duoStack',
@@ -806,9 +843,9 @@ export const PROJECTS: Project[] = [
             '/assets/portfolio/nuggets-fries/3.webp',
             '/assets/portfolio/nuggets-fries/4.webp',
           ],
-          aspects: ['699/903', '593/494', '596/379'],
+          aspects: ['699/903', '15/8', '19/9'],
         },
-        { type: 'full', images: ['/assets/portfolio/nuggets-fries/5.webp'], aspect: '1327/986' },
+        { type: 'full', images: ['/assets/portfolio/nuggets-fries/5.webp'], aspect: '8/5' },
         {
           type: 'triple',
           images: [
@@ -816,6 +853,7 @@ export const PROJECTS: Project[] = [
             '/assets/portfolio/nuggets-fries/7.webp',
             '/assets/portfolio/nuggets-fries/8.webp',
           ],
+          aspects: ['1/1', '1/1', '1/1'],
         },
       ],
     },
@@ -921,11 +959,12 @@ export const PROJECTS: Project[] = [
             '/assets/portfolio/lovely/6.webp',
             '/assets/portfolio/lovely/7.webp',
           ],
+          aspects: ['28/53', '28/53', '28/53', '28/53', '28/53', '28/53'],
         },
         {
           type: 'pair',
           images: ['/assets/portfolio/lovely/8.webp', '/assets/portfolio/lovely/9.webp'],
-          aspects: ['659/1705', '640/1705'],
+          aspects: ['101/250', '101/250'],
         },
         {
           type: 'strip',
@@ -936,13 +975,14 @@ export const PROJECTS: Project[] = [
             '/assets/portfolio/lovely/13.webp',
             '/assets/portfolio/lovely/14.webp',
           ],
+          aspects: ['3/4', '3/4', '3/4', '3/4', '3/4'],
         },
         {
           type: 'pair',
           images: ['/assets/portfolio/lovely/15.webp', '/assets/portfolio/lovely/16.webp'],
-          aspects: ['645/967', '644/967'],
+          aspects: ['31/45', '31/45'],
         },
-        { type: 'full', images: ['/assets/portfolio/lovely/17.webp'], aspect: '1312/1722' },
+        { type: 'full', images: ['/assets/portfolio/lovely/17.webp'], aspect: '11/12' },
       ],
     },
   },
@@ -971,12 +1011,16 @@ export const PROJECTS: Project[] = [
         {
           type: 'pair',
           images: ['/assets/portfolio/indice/1.webp', '/assets/portfolio/indice/2.webp'],
-          aspects: ['653/816', '653/816'],
+          aspects: ['653/877', '653/877'],
         },
-        { type: 'full', images: ['/assets/portfolio/indice/3.webp'], aspect: '1327/1107' },
-        { type: 'full', images: ['/assets/portfolio/indice/4.webp'], aspect: '1327/1659' },
-        { type: 'full', images: ['/assets/portfolio/indice/5.webp'], aspect: '784/651' },
-        { type: 'full', images: ['/assets/portfolio/indice/6.webp'], aspect: '519/650' },
+        { type: 'full', images: ['/assets/portfolio/indice/3.webp'], aspect: '26/21' },
+        { type: 'full', images: ['/assets/portfolio/indice/4.webp'], aspect: '17/20' },
+        {
+          type: 'pair',
+          images: ['/assets/portfolio/indice/5.webp', '/assets/portfolio/indice/6.webp'],
+          aspects: ['6/5', '4/5'],
+          cols: [60, 40],
+        },
         {
           type: 'triple',
           images: [
@@ -1060,13 +1104,14 @@ export const PROJECTS: Project[] = [
         {
           type: 'duoStack',
           images: [
-            '/assets/portfolio/artistas-y-pandemia/2.webp',
-            '/assets/portfolio/artistas-y-pandemia/1.webp',
             '/assets/portfolio/artistas-y-pandemia/3.webp',
+            '/assets/portfolio/artistas-y-pandemia/1.webp',
+            '/assets/portfolio/artistas-y-pandemia/2.webp',
           ],
-          aspects: ['656/987', '638/479', '639/479'],
+          aspects: ['45/64', '45/32', '45/32'],
+          reverse: true,
         },
-        { type: 'full', images: ['/assets/portfolio/artistas-y-pandemia/4.webp'], aspect: '1327/995' },
+        { type: 'full', images: ['/assets/portfolio/artistas-y-pandemia/4.webp'], aspect: '10/7' },
         {
           type: 'strip',
           images: [
@@ -1075,8 +1120,9 @@ export const PROJECTS: Project[] = [
             '/assets/portfolio/artistas-y-pandemia/7.webp',
             '/assets/portfolio/artistas-y-pandemia/8.webp',
           ],
+          aspects: ['96/70', '96/70', '96/70', '96/70'],
         },
-        { type: 'full', images: ['/assets/portfolio/artistas-y-pandemia/9.webp'], aspect: '1329/997' },
+        { type: 'full', images: ['/assets/portfolio/artistas-y-pandemia/9.webp'], aspect: '4/3' },
       ],
     },
   },
@@ -1184,7 +1230,8 @@ export const PROJECTS: Project[] = [
             '/assets/portfolio/claudia-sandoval/1.webp',
             '/assets/portfolio/claudia-sandoval/2.webp',
           ],
-          aspects: ['644/799', '644/799'],
+          aspects: ['644/799', '29/30'],
+          cols: [25, 30],
         },
         {
           type: 'pair',
@@ -1192,7 +1239,8 @@ export const PROJECTS: Project[] = [
             '/assets/portfolio/claudia-sandoval/3.webp',
             '/assets/portfolio/claudia-sandoval/4.webp',
           ],
-          aspects: ['715/715', '576/715'],
+          aspects: ['1/1', '13/14'],
+          cols: [28, 26],
         },
         {
           type: 'pair',
@@ -1200,7 +1248,8 @@ export const PROJECTS: Project[] = [
             '/assets/portfolio/claudia-sandoval/5.webp',
             '/assets/portfolio/claudia-sandoval/6.webp',
           ],
-          aspects: ['829/572', '461/572'],
+          aspects: ['7/5', '21/25'],
+          cols: [25, 15],
         },
       ],
     },
@@ -1279,7 +1328,7 @@ export const PROJECTS: Project[] = [
             '/assets/portfolio/educapaz/3.webp',
             '/assets/portfolio/educapaz/4.webp',
           ],
-          aspects: ['684/745', '607/744'],
+          aspects: ['607/744', '607/744'],
         },
         { type: 'full', images: ['/assets/portfolio/educapaz/5.webp'], aspect: '1323/43' },
         {
@@ -1326,7 +1375,7 @@ export const PROJECTS: Project[] = [
             '/assets/portfolio/merch-cultura-caribe/1.webp',
             '/assets/portfolio/merch-cultura-caribe/2.webp',
           ],
-          aspects: ['683/764', '617/764'],
+          aspects: ['617/764', '617/764'],
         },
         {
           type: 'triple',

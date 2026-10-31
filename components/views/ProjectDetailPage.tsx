@@ -82,6 +82,16 @@ function isVideo(src: string) {
   return src.toLowerCase().endsWith('.mp4');
 }
 
+// Column widths for multi-image blocks. Numbers are read as fr proportions,
+// so the gap is discounted before splitting the space (percentages would
+// overflow by the size of the gap).
+function blockColumns(cols?: (number | string)[]): { gridTemplateColumns: string } | undefined {
+  if (!cols?.length) return undefined;
+  return {
+    gridTemplateColumns: cols.map((c) => (typeof c === 'number' ? `${c}fr` : c)).join(' '),
+  };
+}
+
 function QuadStackBlock({ images, aspects }: { images: string[]; aspects?: string[] }) {
   const [tall, a, b, c, d] = images;
   const [aTall, aA, aB, aC, aD] = aspects ?? [];
@@ -124,7 +134,7 @@ function QuadStackBlock({ images, aspects }: { images: string[]; aspects?: strin
   );
 }
 
-function DuoStackBlock({ images, aspects }: { images: string[]; aspects?: string[] }) {
+function DuoStackBlock({ images, aspects, reverse }: { images: string[]; aspects?: string[]; reverse?: boolean }) {
   const [tall, sa, sb] = images;
   const [aTall, aSa, aSb] = aspects ?? [];
   const rTall = ratioOf(aTall);
@@ -146,11 +156,15 @@ function DuoStackBlock({ images, aspects }: { images: string[]; aspects?: string
     return () => ro.disconnect();
   }, [rTall]);
 
+  const tallItem = (
+    <div className="proj__mosaic-item" style={aTall ? { aspectRatio: aTall } : undefined}>
+      <Image src={tall} alt="" fill sizes="(max-width: 820px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+    </div>
+  );
+
   return (
-    <div className="proj__block-mosaic3" style={{ gridTemplateColumns: `${w1}fr 1fr` }}>
-      <div className="proj__mosaic-item" style={aTall ? { aspectRatio: aTall } : undefined}>
-        <Image src={tall} alt="" fill sizes="(max-width: 820px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
-      </div>
+    <div className="proj__block-mosaic3" style={{ gridTemplateColumns: reverse ? `1fr ${w1}fr` : `${w1}fr 1fr` }}>
+      {!reverse && tallItem}
       <div className="proj__mosaic-col" ref={stackRef}>
         <div className="proj__mosaic-item" style={aSa ? { aspectRatio: aSa } : undefined}>
           <Image src={sa} alt="" fill sizes="(max-width: 820px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
@@ -159,6 +173,7 @@ function DuoStackBlock({ images, aspects }: { images: string[]; aspects?: string
           <Image src={sb} alt="" fill sizes="(max-width: 820px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
         </div>
       </div>
+      {reverse && tallItem}
     </div>
   );
 }
@@ -238,16 +253,16 @@ export default function ProjectDetailPage({ lang, project, onBack }: ProjectDeta
             return <MosaicBlock key={i} images={block.images} aspects={block.aspects} />;
           }
           if (block.type === 'duoStack') {
-            return <DuoStackBlock key={i} images={block.images} aspects={block.aspects} />;
+            return <DuoStackBlock key={i} images={block.images} aspects={block.aspects} reverse={block.reverse} />;
           }
           if (block.type === 'quadStack') {
             return <QuadStackBlock key={i} images={block.images} aspects={block.aspects} />;
           }
           if (block.type === 'strip') {
             return (
-              <div key={i} className="proj__block-strip" style={{ gridTemplateColumns: `repeat(${block.images.length}, 1fr)` }}>
+              <div key={i} className="proj__block-strip" style={blockColumns(block.cols) ?? { gridTemplateColumns: `repeat(${block.images.length}, 1fr)` }}>
                 {block.images.map((img, gi) => (
-                  <div key={gi} className="proj__block-item proj__strip-item">
+                  <div key={gi} className="proj__block-item proj__strip-item" style={block.aspects?.[gi] ? { aspectRatio: block.aspects[gi] } : undefined}>
                     <Image src={img} alt="" fill sizes="(max-width: 820px) 33vw, 16vw" style={{ objectFit: 'cover' }} />
                   </div>
                 ))}
@@ -255,7 +270,7 @@ export default function ProjectDetailPage({ lang, project, onBack }: ProjectDeta
             );
           }
           return (
-            <div key={i} className={block.type === 'triple' ? 'proj__block-triple' : 'proj__block-pair'}>
+            <div key={i} className={`${block.type === 'triple' ? 'proj__block-triple' : 'proj__block-pair'}${block.keepHeight ? ' proj__block--keep-height' : ''}`} style={blockColumns(block.cols)}>
               {block.images.map((img, gi) => (
                 <div key={gi} className="proj__block-item" style={block.aspects?.[gi] ? { aspectRatio: block.aspects[gi] } : undefined}>
                   <Image src={img} alt="" fill sizes="(max-width: 820px) 100vw, 33vw" style={{ objectFit: 'cover' }} />

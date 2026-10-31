@@ -1,17 +1,28 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { Lang, Route } from '@/lib/types';
 import { PROJECTS } from '@/lib/data';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import HomePage from '@/components/views/HomePage';
-import PortfolioPage from '@/components/views/PortfolioPage';
-import ProjectDetailPage from '@/components/views/ProjectDetailPage';
-import ServicesPage from '@/components/views/ServicesPage';
-import AboutPage from '@/components/views/AboutPage';
-import ContactPage from '@/components/views/ContactPage';
+
+// Views are code-split: each one ships as its own chunk and is fetched only
+// when its route is rendered.
+const HomePage = lazy(() => import('@/components/views/HomePage'));
+const PortfolioPage = lazy(() => import('@/components/views/PortfolioPage'));
+const ProjectDetailPage = lazy(() => import('@/components/views/ProjectDetailPage'));
+const ServicesPage = lazy(() => import('@/components/views/ServicesPage'));
+const AboutPage = lazy(() => import('@/components/views/AboutPage'));
+const ContactPage = lazy(() => import('@/components/views/ContactPage'));
+
+function ViewFallback({ lang }: { lang: Lang }) {
+  return (
+    <div className="view-loading" role="status" aria-live="polite">
+      <span className="view-loading__label">{lang === 'es' ? 'Cargando' : 'Loading'}</span>
+    </div>
+  );
+}
 
 function parseHash(): { route: Route; projectId: string | null } {
   if (typeof window === 'undefined') return { route: 'home', projectId: null };
@@ -79,12 +90,14 @@ export default function SPA() {
     <>
       <Header route={route} setRoute={setRoute} lang={lang} setLang={setLang} />
       <main key={`${route}-${projectId ?? ''}`}>
-        {route === 'home'     && <HomePage    lang={lang} setRoute={setRoute} projects={PROJECTS} />}
-        {route === 'work' && activeProject   && <ProjectDetailPage lang={lang} project={activeProject} onBack={closeProject} />}
-        {route === 'work' && !activeProject  && <PortfolioPage lang={lang} projects={PROJECTS} onOpenProject={openProject} />}
-        {route === 'services' && <ServicesPage  lang={lang} setRoute={setRoute} />}
-        {route === 'about'    && <AboutPage    lang={lang} />}
-        {route === 'contact'  && <ContactPage  lang={lang} />}
+        <Suspense fallback={<ViewFallback lang={lang} />}>
+          {route === 'home'     && <HomePage    lang={lang} setRoute={setRoute} projects={PROJECTS} />}
+          {route === 'work' && activeProject   && <ProjectDetailPage lang={lang} project={activeProject} onBack={closeProject} />}
+          {route === 'work' && !activeProject  && <PortfolioPage lang={lang} projects={PROJECTS} onOpenProject={openProject} />}
+          {route === 'services' && <ServicesPage  lang={lang} setRoute={setRoute} />}
+          {route === 'about'    && <AboutPage    lang={lang} />}
+          {route === 'contact'  && <ContactPage  lang={lang} />}
+        </Suspense>
       </main>
       <Footer setRoute={setRoute} lang={lang} />
       <WhatsAppButton />

@@ -60,17 +60,14 @@ function computeAutoSizes(count: number): string[] {
   return sizes;
 }
 
-function resolveGridSize(item: Project, filterKey: string): string | undefined {
+function resolveGridSize(item: Project, filterKey: string | null): string | undefined {
   const g = item.gridSize;
   if (!g) return undefined;
-  return typeof g === 'string' ? g : g[filterKey];
+  if (typeof g === 'string') return g;
+  return filterKey ? g[filterKey] : undefined;
 }
 
-// Pinned projects (via `gridSize`) keep their forced size for the given filter;
-// everything else auto-fills complete rows around them so no card is ever left
-// orphaned. A pin only tied to one filter key falls back to auto-sizing in
-// every other view, since its intended partner may not be there.
-function computeSizes(items: Project[], filterKey: string): string[] {
+function computeSizes(items: Project[], filterKey: string | null): string[] {
   const sizes: string[] = new Array(items.length);
   let runStart = 0;
   const flushRun = (start: number, end: number) => {
@@ -91,7 +88,7 @@ function computeSizes(items: Project[], filterKey: string): string[] {
 
 export default function PortfolioPage({ lang, projects, onOpenProject }: PortfolioPageProps) {
   const t = COPY[lang].portfolio;
-  const [filter, setFilter] = useState('all');
+  const [filters, setFilters] = useState<string[]>([]);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -100,8 +97,21 @@ export default function PortfolioPage({ lang, projects, onOpenProject }: Portfol
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const filtered = filter === 'all' ? projects : projects.filter((p) => p.cats.includes(filter));
-  const sizes = computeSizes(filtered, filter);
+  const filtered = filters.length === 0
+    ? projects
+    : projects.filter((p) => filters.some((filter) => p.cats.includes(filter)));
+  const gridFilter = filters.length === 0 ? 'all' : filters.length === 1 ? filters[0] : null;
+  const sizes = computeSizes(filtered, gridFilter);
+
+  const toggleFilter = (key: string) => {
+    if (key === 'all') {
+      setFilters([]);
+      return;
+    }
+    setFilters((current) => current.includes(key)
+      ? current.filter((filter) => filter !== key)
+      : [...current, key]);
+  };
 
   return (
     <div className="route-enter">
@@ -114,9 +124,10 @@ export default function PortfolioPage({ lang, projects, onOpenProject }: Portfol
           {FILTER_KEYS.map((key) => (
             <button
               key={key}
-              className={`chip${filter === key ? ' chip--active' : ''}`}
+              className={`chip${(key === 'all' ? filters.length === 0 : filters.includes(key)) ? ' chip--active' : ''}`}
               style={{ '--chip-color': FILTER_COLORS[key] } as React.CSSProperties}
-              onClick={() => setFilter(key)}
+              onClick={() => toggleFilter(key)}
+              aria-pressed={key === 'all' ? filters.length === 0 : filters.includes(key)}
             >
               {t.filters[key as keyof typeof t.filters]}
             </button>

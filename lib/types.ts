@@ -7,6 +7,17 @@ export interface ProjectDetailBlock {
   images: string[];
   aspect?: string;
   aspects?: string[];
+  // Optional column proportions for pair/triple/strip blocks, one value per
+  // column (e.g. [30, 70]). Numbers are read as fr proportions; strings are
+  // used verbatim. Omitted means equal columns. On mobile the block collapses
+  // to a single column regardless of this value.
+  cols?: (number | string)[];
+  // pair only: force the row to keep the height it had with equal square
+  // columns, so changing `cols` only redistributes width.
+  keepHeight?: boolean;
+  // duoStack only: mirror the block so the stacked pair sits on the left and
+  // the tall image on the right.
+  reverse?: boolean;
   bg?: string;
 }
 
