@@ -851,7 +851,7 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
 /* === ABOUT === */
 /* Hero film — media pinned full height while the page keeps scrolling.
    Follows the further.group hero pattern: sticky media, content scrolls on top. */
-.about-hero { height: 400vh; border-bottom: 1px solid var(--line); }
+.about-hero { height: 500vh; border-bottom: 1px solid var(--line); }
 .about-hero__sticky {
   position: sticky; top: 0;
   height: 100vh;
