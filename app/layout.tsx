@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Latente Estudio — Donde las ideas empiezan a existir.',
   description:
-    'Estudio de diseño especializado en branding, fotografía, diseño editorial, web y creación de contenido. Bogotá / Medellín · CO',
+    'Estudio de diseño especializado en branding, fotografía, diseño editorial, web y creación de contenido.',
   openGraph: {
     title: 'Latente Estudio',
     description: 'Donde las ideas empiezan a existir.',

@@ -20,12 +20,13 @@ const optional = (v: unknown): string | undefined =>
 
 /** Returns null when a required field is missing or malformed. */
 export function parsePerson(body: Record<string, unknown>): PersonFields | null {
-  const { name, lastName, email, dialCode, phone, service } = body;
+  const { name, lastName, email, dialCode, phone, service, acceptedTerms, acceptedPrivacy } = body;
 
   if (
     typeof name !== 'string' || !name.trim() ||
     typeof lastName !== 'string' || !lastName.trim() ||
-    typeof email !== 'string' || !EMAIL_RE.test(email.trim())
+    typeof email !== 'string' || !EMAIL_RE.test(email.trim()) ||
+    acceptedTerms !== true || acceptedPrivacy !== true
   ) {
     return null;
   }

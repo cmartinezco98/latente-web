@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { Lang } from '@/lib/types';
-import { COPY, DIAL_CODES } from '@/lib/data';
+import { COPY, DIAL_CODES, LEGAL_URLS } from '@/lib/data';
 import FaceMascot from '@/components/FaceMascot';
 
 interface ContactPageProps {
@@ -12,12 +12,59 @@ interface ContactPageProps {
 type FormStatus = 'idle' | 'sending' | 'sent' | 'error' | 'invalid';
 type SlotsStatus = 'idle' | 'loading' | 'error';
 type BookingStatus = 'idle' | 'sending' | 'sent' | 'error' | 'slot_taken';
+type Consent = { terms: boolean; privacy: boolean };
+interface LegalCopy {
+  termsPrefix: string;
+  termsLink: string;
+  privacyPrefix: string;
+  privacyLink: string;
+}
+
+function LegalConsent({
+  legal,
+  consent,
+  onChange,
+}: {
+  legal: LegalCopy;
+  consent: Consent;
+  onChange: (next: Consent) => void;
+}) {
+  return (
+    <div className="consent">
+      <label className="consent__item">
+        <input
+          type="checkbox"
+          required
+          checked={consent.terms}
+          onChange={(e) => onChange({ ...consent, terms: e.target.checked })}
+        />
+        <span>
+          {legal.termsPrefix}{' '}
+          <a href={LEGAL_URLS.terms} target="_blank" rel="noopener noreferrer">{legal.termsLink}</a>
+        </span>
+      </label>
+      <label className="consent__item">
+        <input
+          type="checkbox"
+          required
+          checked={consent.privacy}
+          onChange={(e) => onChange({ ...consent, privacy: e.target.checked })}
+        />
+        <span>
+          {legal.privacyPrefix}{' '}
+          <a href={LEGAL_URLS.privacy} target="_blank" rel="noopener noreferrer">{legal.privacyLink}</a>
+        </span>
+      </label>
+    </div>
+  );
+}
 
 export default function ContactPage({ lang }: ContactPageProps) {
   const t = COPY[lang].contact;
   const services = COPY[lang].services.items;
 
   const [form, setForm] = useState({ name: '', lastName: '', email: '', dialCode: '+57', phone: '', service: '', message: '' });
+  const [formConsent, setFormConsent] = useState<Consent>({ terms: false, privacy: false });
   const [status, setStatus] = useState<FormStatus>('idle');
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
@@ -41,6 +88,7 @@ export default function ContactPage({ lang }: ContactPageProps) {
   // Mini booking form — separate from the general contact form below,
   // only what's needed to create the calendar event and invite the guest.
   const [booking, setBooking] = useState({ name: '', lastName: '', email: '', dialCode: '+57', phone: '', service: '', note: '' });
+  const [bookingConsent, setBookingConsent] = useState<Consent>({ terms: false, privacy: false });
   const [bookingStatus, setBookingStatus] = useState<BookingStatus>('idle');
 
   const dateStrFor = (day: number) =>
@@ -97,6 +145,8 @@ export default function ContactPage({ lang }: ContactPageProps) {
           dialCode: form.dialCode,
           phone: form.phone || undefined,
           service: form.service || undefined,
+          acceptedTerms: formConsent.terms,
+          acceptedPrivacy: formConsent.privacy,
         }),
       });
 
@@ -134,6 +184,8 @@ export default function ContactPage({ lang }: ContactPageProps) {
           note:     booking.note || undefined,
           date:  dateStrFor(selectedDay),
           slot:  selectedSlot,
+          acceptedTerms:   bookingConsent.terms,
+          acceptedPrivacy: bookingConsent.privacy,
         }),
       });
 
@@ -249,6 +301,8 @@ export default function ContactPage({ lang }: ContactPageProps) {
                 </select>
                 <textarea className="field" placeholder={t.calendar.form.note} aria-label={t.calendar.form.note} rows={2} value={booking.note} onChange={setBookingField('note')} />
 
+                <LegalConsent legal={t.legal} consent={bookingConsent} onChange={setBookingConsent} />
+
                 <p className="t-muted" style={{ fontSize: 12 }}>{t.calendar.form.requiredHint}</p>
 
                 {bookingStatus === 'slot_taken' && (
@@ -298,6 +352,7 @@ export default function ContactPage({ lang }: ContactPageProps) {
               ))}
             </select>
             <textarea className="field" placeholder={t.form.message} aria-label={t.form.message} required rows={5} value={form.message} onChange={set('message')} />
+            <LegalConsent legal={t.legal} consent={formConsent} onChange={setFormConsent} />
             <p className="t-muted" style={{ fontSize: 12 }}>{t.form.requiredHint}</p>
             <button type="submit" className="contact__send" disabled={status === 'sending' || status === 'sent'}>
               {(status === 'idle' || status === 'error' || status === 'invalid') && `${t.form.send} →`}

@@ -5,7 +5,7 @@ export const COPY = {
     nav: {
       work: 'Portafolio',     workHint: 'Nuestro trabajo',
       services: 'Servicios',  servicesHint: 'Qué hacemos',
-      about: 'Nosotros',      aboutHint: 'Quiénes somos',
+      about: 'Nosotras',      aboutHint: 'Quiénes somos',
       contact: 'Contacto',    contactHint: 'Trabajemos juntos',
     },
     home: {
@@ -214,6 +214,12 @@ export const COPY = {
       heroTitle:     'Hagamos tu proyecto Latente.',
       heroCta:       'Déjanos tus datos',
       sub:           'Cuéntanos del proyecto. Respondemos en menos de 48 horas hábiles.',
+      legal: {
+        termsPrefix:   'He leído y acepto los',
+        termsLink:     'Términos y condiciones',
+        privacyPrefix: 'He leído y acepto la',
+        privacyLink:   'Política de privacidad',
+      },
       form: {
         name:     'Nombre',
         lastName: 'Apellidos',
@@ -257,7 +263,6 @@ export const COPY = {
     footer: {
       contact:  'Contacto',
       legal:    'Cookies · Términos · © Latente Estudio',
-      location: 'Bogotá / Medellín · CO',
     },
   },
   en: {
@@ -473,6 +478,12 @@ export const COPY = {
       heroTitle:    "Let's make your project Latent.",
       heroCta:      'Leave us your details.',
       sub:          'Tell us about your project.',
+      legal: {
+        termsPrefix:   'I have read and accept the',
+        termsLink:     'Terms and conditions',
+        privacyPrefix: 'I have read and accept the',
+        privacyLink:   'Privacy policy',
+      },
       form: {
         name:     'First name',
         lastName: 'Last name',
@@ -516,9 +527,14 @@ export const COPY = {
     footer: {
       contact:  'Contact',
       legal:    'Cookies · Terms · © Latente Studio',
-      location: 'Bogotá / Medellín · CO',
     },
   },
+} as const;
+
+// Published legal documents linked from the contact/booking consent checkboxes.
+export const LEGAL_URLS = {
+  terms: 'https://example.com/terminos',
+  privacy: 'https://example.com/privacidad',
 } as const;
 
 // Country calling codes for the contact/booking forms; Colombia first as default.

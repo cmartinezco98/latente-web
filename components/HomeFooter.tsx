@@ -5,7 +5,7 @@ import LatenteLogo from './LatenteLogo';
 const SOCIAL = [
   {
     label: 'Instagram',
-    href: 'https://instagram.com/latente.studio',
+    href: 'https://www.instagram.com/latente.estudio',
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" strokeWidth="1.5" />

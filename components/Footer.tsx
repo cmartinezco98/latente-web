@@ -17,7 +17,7 @@ export default function Footer({ setRoute, lang }: FooterProps) {
     <footer className="site-footer">
       <div className="site-footer__top container">
         <div className="site-footer__links">
-          <a href="https://instagram.com/latente.studio" target="_blank" rel="noreferrer" className="link-u">
+          <a href="https://www.instagram.com/latente.estudio" target="_blank" rel="noreferrer" className="link-u">
             Instagram
           </a>
           <a href="https://www.linkedin.com/company/latente-studio" target="_blank" rel="noreferrer" className="link-u">
@@ -37,7 +37,6 @@ export default function Footer({ setRoute, lang }: FooterProps) {
       </div>
       <div className="site-footer__bottom container">
         <span>{t.legal}</span>
-        <span>{t.location}</span>
       </div>
     </footer>
   );
