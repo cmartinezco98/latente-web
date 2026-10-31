@@ -18,8 +18,8 @@ const LINE_RANGES = [
 // The lavender block beside the video grows in first, before the text.
 const BLOCK_RANGE = [0, 0.25] as const;
 
-// The video frame scales up across almost the whole pinned scroll, like moving closer.
-const VIDEO_RANGE = [0.05, 0.9] as const;
+// Fully unfolded by the halfway point of the pinned scroll.
+const VIDEO_RANGE = [0.02, 0.5] as const;
 
 const clamp01 = (n: number) => Math.min(Math.max(n, 0), 1);
 
