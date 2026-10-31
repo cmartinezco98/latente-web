@@ -11,8 +11,8 @@ interface AboutHeroStatementProps {
 
 // Each line reaches full opacity over its own slice of the pinned scroll.
 const LINE_RANGES = [
-  [0, 0.4],
-  [0.3, 0.7],
+  [0.05, 0.45],
+  [0.4, 0.8],
 ] as const;
 
 const clamp01 = (n: number) => Math.min(Math.max(n, 0), 1);
