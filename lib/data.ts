@@ -20,6 +20,8 @@ export const COPY = {
       manifesto2:         '. Algo que deja de ser intención y se vuelve realidad. Le damos vida a tus ideas.',
       featuredEyebrow:    'Proyectos seleccionados',
       featuredCta:        'Ver portafolio completo',
+      workCta:            'Conoce nuestro trabajo',
+      statement:          'Somos un estudio de diseño especializado en {{branding, fotografía, diseño editorial, diseño web, y creación de contenido}}, donde convertimos [[cualquier idea]] que puedas tener [[en una realidad.]]',
       tickerItems:        ['Branding', 'Fotografía', 'Web · Digital', 'Editorial', 'Social Media', 'Experiencias', 'Ilustración', 'Animación'],
     },
     portfolio: {
@@ -284,6 +286,8 @@ export const COPY = {
       manifesto2:         '. Something that stops being intention and becomes reality. We bring your ideas to life.',
       featuredEyebrow:    'Selected projects',
       featuredCta:        'See full portfolio',
+      workCta:            'See our work',
+      statement:          "We're a design studio specialized in {{branding, photography, editorial design, web design, and content creation}}, where we turn [[any idea]] you might have [[into a reality.]]",
       tickerItems:        ['Branding', 'Photography', 'Web · Digital', 'Editorial', 'Social Media', 'Experiences', 'Illustration', 'Animation'],
     },
     portfolio: {
