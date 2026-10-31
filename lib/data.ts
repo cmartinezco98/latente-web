@@ -189,6 +189,8 @@ export const COPY = {
       photoCaption: 'Creamos marcas\nLatentes.',
       filmEyebrow: 'Nosotras en movimiento',
       filmLine:    'Le damos vida a tus ideas.',
+      filmSoundOn:  'Activar sonido',
+      filmSoundOff: 'Silenciar',
       qa: [
         {
           q: '¿Por qué Latente?',
@@ -457,6 +459,8 @@ export const COPY = {
       photoCaption: 'We create\nLatent brands.',
       filmEyebrow: 'Us in motion',
       filmLine:    'We bring your ideas to life.',
+      filmSoundOn:  'Turn sound on',
+      filmSoundOff: 'Mute',
       qa: [
         {
           q: 'Why Latente?',
