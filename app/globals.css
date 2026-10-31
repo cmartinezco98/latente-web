@@ -691,7 +691,7 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
   position: fixed; right: 24px; bottom: 24px; z-index: 40;
   width: 56px; height: 56px; border-radius: 50%;
   display: grid; place-items: center;
-  background: #25D366; color: #FFFFFF;
+  background: var(--lavender); color: #FFFFFF;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
   transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
 }
