@@ -2,8 +2,7 @@
 
 import type { Lang } from '@/lib/types';
 import { COPY } from '@/lib/data';
-import AboutPhotoRotator from '@/components/AboutPhotoRotator';
-import AboutFilm from '@/components/AboutFilm';
+import AboutHeroFilm from '@/components/AboutHeroFilm';
 import Ticker from '@/components/Ticker';
 
 interface AboutPageProps {
@@ -21,23 +20,24 @@ export default function AboutPage({ lang }: AboutPageProps) {
 
   return (
     <div className="route-enter">
-      {/* Manifesto hero */}
-      <section className="about-hero container">
-        <div className="about-hero__row">
-          <div className="about-hero__photo-wrap">
-            <div className="about-hero__photo-bg" aria-hidden="true" />
-            <AboutPhotoRotator />
+      {/* Manifesto hero — video pinned full height while the page keeps scrolling */}
+      <section className="about-hero">
+        <div className="about-hero__sticky">
+          <div className="about-hero__row container">
+            <div className="about-hero__photo-wrap">
+              <div className="about-hero__photo-bg" aria-hidden="true" />
+              <div className="about-hero__photo">
+                <AboutHeroFilm lang={lang} />
+              </div>
+            </div>
+            <p className="about-hero__statement">
+              {t.photoCaption.split('\n').map((line, i) => (
+                <span key={i} className={i > 0 ? 'about-hero__statement-big' : undefined}>{line}</span>
+              ))}
+            </p>
           </div>
-          <p className="about-hero__statement">
-            {t.photoCaption.split('\n').map((line, i) => (
-              <span key={i} className={i > 0 ? 'about-hero__statement-big' : undefined}>{line}</span>
-            ))}
-          </p>
         </div>
       </section>
-
-      {/* Intro film — video pinned full height while the Q&A slides over it */}
-      <AboutFilm lang={lang} />
 
       {/* Intro Q&A */}
       <div className="about-dark">

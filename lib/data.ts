@@ -187,8 +187,6 @@ export const COPY = {
     about: {
       eyebrow:    'Nosotros',
       photoCaption: 'Creamos marcas\nLatentes.',
-      filmEyebrow: 'Nosotras en movimiento',
-      filmLine:    'Le damos vida a tus ideas.',
       filmSoundOn:  'Activar sonido',
       filmSoundOff: 'Silenciar',
       qa: [
@@ -457,8 +455,6 @@ export const COPY = {
     about: {
       eyebrow:    'About',
       photoCaption: 'We create\nLatent brands.',
-      filmEyebrow: 'Us in motion',
-      filmLine:    'We bring your ideas to life.',
       filmSoundOn:  'Turn sound on',
       filmSoundOff: 'Mute',
       qa: [
