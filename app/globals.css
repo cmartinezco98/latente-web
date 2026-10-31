@@ -86,6 +86,23 @@ h1,h2,h3,h4,h5,h6,p { margin: 0; }
 
 ::selection { background: var(--accent); color: var(--paper); }
 
+/* === Lazy view fallback === */
+/* Shown while a code-split view chunk loads. Kept layout-comparable to a view
+   (min-height) so the swap does not jump the page. */
+.view-loading {
+  min-height: 60vh;
+  display: grid; place-items: center;
+  color: var(--muted);
+}
+.view-loading__label {
+  font-size: var(--fs-small); letter-spacing: 0.14em; text-transform: uppercase;
+  animation: view-loading-pulse 1.2s var(--ease-in-out) infinite;
+}
+@keyframes view-loading-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .view-loading__label { animation: none; opacity: 0.7; }
+}
+
 /* === Container === */
 .container {
   width: 100%;
