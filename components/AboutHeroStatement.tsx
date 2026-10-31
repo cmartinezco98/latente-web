@@ -1,0 +1,67 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import type { Lang } from '@/lib/types';
+import { COPY } from '@/lib/data';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
+
+interface AboutHeroStatementProps {
+  lang: Lang;
+}
+
+// Each line reaches full opacity over its own slice of the pinned scroll.
+const LINE_RANGES = [
+  [0, 0.4],
+  [0.3, 0.7],
+] as const;
+
+const clamp01 = (n: number) => Math.min(Math.max(n, 0), 1);
+
+export default function AboutHeroStatement({ lang }: AboutHeroStatementProps) {
+  const t = COPY[lang].about;
+  const statementRef = useRef<HTMLParagraphElement>(null);
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+
+  // Drives the reveal from scroll progress, so the text fades in as the hero pins.
+  useEffect(() => {
+    const el = statementRef.current;
+    if (!el || reduceMotion) return;
+
+    const section = el.closest('.about-hero') as HTMLElement | null;
+    if (!section) return;
+
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const rect = section.getBoundingClientRect();
+      const range = rect.height - window.innerHeight;
+      const progress = range > 0 ? clamp01(-rect.top / range) : 1;
+
+      LINE_RANGES.forEach(([start, end], i) => {
+        el.style.setProperty(`--p${i + 1}`, String(clamp01((progress - start) / (end - start))));
+      });
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [reduceMotion]);
+
+  return (
+    <p ref={statementRef} className="about-hero__statement">
+      {t.photoCaption.split('\n').map((line, i) => (
+        <span key={i} className={i > 0 ? 'about-hero__statement-big' : undefined}>{line}</span>
+      ))}
+    </p>
+  );
+}

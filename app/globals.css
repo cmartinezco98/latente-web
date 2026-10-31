@@ -893,6 +893,14 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
   font-size: clamp(40px, 5vw, 78px); line-height: 1.05; letter-spacing: -0.02em;
 }
 .about-hero__statement > span { display: block; }
+/* Each line reveals with scroll progress; --pN is set from JS, 1 when reduced motion or static layout. */
+.about-hero__statement > span {
+  opacity: var(--p, 1);
+  transform: translateY(calc((1 - var(--p, 1)) * 32px));
+  will-change: opacity, transform;
+}
+.about-hero__statement > span:first-child { --p: var(--p1, 1); }
+.about-hero__statement > span:last-child { --p: var(--p2, 1); }
 .about-hero__statement > span:first-child { font-weight: 400; font-style: normal; }
 .about-hero__statement-big { font-size: 1.7em; line-height: 1; color: var(--lavender); }
 @media (max-width: 820px) {

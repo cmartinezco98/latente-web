@@ -3,6 +3,7 @@
 import type { Lang } from '@/lib/types';
 import { COPY } from '@/lib/data';
 import AboutHeroFilm from '@/components/AboutHeroFilm';
+import AboutHeroStatement from '@/components/AboutHeroStatement';
 import Ticker from '@/components/Ticker';
 
 interface AboutPageProps {
@@ -30,11 +31,7 @@ export default function AboutPage({ lang }: AboutPageProps) {
                 <AboutHeroFilm lang={lang} />
               </div>
             </div>
-            <p className="about-hero__statement">
-              {t.photoCaption.split('\n').map((line, i) => (
-                <span key={i} className={i > 0 ? 'about-hero__statement-big' : undefined}>{line}</span>
-              ))}
-            </p>
+            <AboutHeroStatement lang={lang} />
           </div>
         </div>
       </section>
