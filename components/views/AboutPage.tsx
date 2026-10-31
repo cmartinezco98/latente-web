@@ -3,6 +3,7 @@
 import type { Lang } from '@/lib/types';
 import { COPY } from '@/lib/data';
 import AboutPhotoRotator from '@/components/AboutPhotoRotator';
+import AboutFilm from '@/components/AboutFilm';
 import Ticker from '@/components/Ticker';
 
 interface AboutPageProps {
@@ -34,6 +35,9 @@ export default function AboutPage({ lang }: AboutPageProps) {
           </p>
         </div>
       </section>
+
+      {/* Intro film — video pinned full height while the Q&A slides over it */}
+      <AboutFilm lang={lang} />
 
       {/* Intro Q&A */}
       <div className="about-dark">

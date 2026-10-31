@@ -187,6 +187,8 @@ export const COPY = {
     about: {
       eyebrow:    'Nosotros',
       photoCaption: 'Creamos marcas\nLatentes.',
+      filmEyebrow: 'Nosotras en movimiento',
+      filmLine:    'Le damos vida a tus ideas.',
       qa: [
         {
           q: '¿Por qué Latente?',
@@ -453,6 +455,8 @@ export const COPY = {
     about: {
       eyebrow:    'About',
       photoCaption: 'We create\nLatent brands.',
+      filmEyebrow: 'Us in motion',
+      filmLine:    'We bring your ideas to life.',
       qa: [
         {
           q: 'Why Latente?',
