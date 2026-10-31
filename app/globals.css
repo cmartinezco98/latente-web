@@ -878,7 +878,7 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
    Follows the further.group hero pattern: sticky media, content scrolls on top. */
 .about-film {
   position: relative; z-index: 0;
-  height: 250vh;
+  height: 300vh;
   background: var(--ink); color: var(--paper);
 }
 .about-film__sticky {
@@ -905,11 +905,10 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
 .about-film__line {
   font-size: clamp(24px, 3vw, 44px); font-weight: 300; line-height: 1.15; letter-spacing: -0.015em;
 }
-/* -150vh matches the pinned window (250vh wrapper - 100vh sticky), so the card
-   covers the video exactly while it is pinned. */
+/* No negative margin: the Q&A must not slide over the pinned video. */
 .about-film + .about-dark {
   position: relative; z-index: 2;
-  margin-top: -150vh;
+  margin-top: 0;
   border-radius: var(--r-lg) var(--r-lg) 0 0;
   overflow: hidden;
 }
