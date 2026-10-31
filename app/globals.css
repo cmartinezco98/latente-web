@@ -874,6 +874,9 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
   width: 100%; max-width: 420px;
   aspect-ratio: 1080/1350; position: relative; z-index: 1; overflow: hidden; border-radius: 4px;
   background: var(--surface-2);
+  /* Starts small and grows toward the viewer as the hero pins. */
+  transform: scale(calc(0.82 + 0.18 * var(--pvid, 1)));
+  will-change: transform;
 }
 .about-hero__photo-video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .about-hero__sound {
