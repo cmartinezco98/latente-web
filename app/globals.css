@@ -877,6 +877,14 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
   opacity: var(--pbg, 1);
   will-change: transform, opacity;
 }
+/* Desktop keeps the wide block that runs past the frame; phones keep it narrow. */
+@media (min-width: 821px) {
+  .about-hero__photo-bg {
+    top: 0; left: 0;
+    width: calc(100% + clamp(60px, 8vw, 140px));
+    height: 50%;
+  }
+}
 .about-hero__photo {
   width: 100%; max-width: 420px;
   aspect-ratio: 1080/1350; position: relative; z-index: 1; overflow: hidden; border-radius: 4px;

@@ -16,9 +16,7 @@ const LINE_RANGES = [
 ] as const;
 
 // The lavender block beside the video grows in first, before the text.
-// Phones finish it quickly; desktop stretches it over the longer hero.
-const BLOCK_RANGE_MOBILE = [0, 0.1] as const;
-const BLOCK_RANGE_DESKTOP = [0, 0.4] as const;
+const BLOCK_RANGE = [0, 0.25] as const;
 
 // Fully unfolded well before the halfway point of the pinned scroll.
 const VIDEO_RANGE = [0.01, 0.35] as const;
@@ -46,12 +44,8 @@ export default function AboutHeroStatement({ lang }: AboutHeroStatementProps) {
       const range = rect.height - window.innerHeight;
       const progress = range > 0 ? clamp01(-rect.top / range) : 1;
 
-      const [blockStart, blockEnd] = window.matchMedia('(max-width: 820px)').matches
-        ? BLOCK_RANGE_MOBILE
-        : BLOCK_RANGE_DESKTOP;
-
       // Vars live on the section so both the statement and the photo block inherit them.
-      section.style.setProperty('--pbg', String(clamp01((progress - blockStart) / (blockEnd - blockStart))));
+      section.style.setProperty('--pbg', String(clamp01((progress - BLOCK_RANGE[0]) / (BLOCK_RANGE[1] - BLOCK_RANGE[0]))));
       section.style.setProperty('--pvid', String(clamp01((progress - VIDEO_RANGE[0]) / (VIDEO_RANGE[1] - VIDEO_RANGE[0]))));
       LINE_RANGES.forEach(([start, end], i) => {
         section.style.setProperty(`--p${i + 1}`, String(clamp01((progress - start) / (end - start))));
