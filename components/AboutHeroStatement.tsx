@@ -18,11 +18,7 @@ const LINE_RANGES = [
 // The lavender block beside the video grows in first, before the text.
 const BLOCK_RANGE = [0, 0.25] as const;
 
-// Fully unfolded well before the halfway point of the pinned scroll.
-const VIDEO_RANGE = [0.01, 0.35] as const;
-
 const clamp01 = (n: number) => Math.min(Math.max(n, 0), 1);
-
 export default function AboutHeroStatement({ lang }: AboutHeroStatementProps) {
   const t = COPY[lang].about;
   const statementRef = useRef<HTMLParagraphElement>(null);
@@ -46,7 +42,6 @@ export default function AboutHeroStatement({ lang }: AboutHeroStatementProps) {
 
       // Vars live on the section so both the statement and the photo block inherit them.
       section.style.setProperty('--pbg', String(clamp01((progress - BLOCK_RANGE[0]) / (BLOCK_RANGE[1] - BLOCK_RANGE[0]))));
-      section.style.setProperty('--pvid', String(clamp01((progress - VIDEO_RANGE[0]) / (VIDEO_RANGE[1] - VIDEO_RANGE[0]))));
       LINE_RANGES.forEach(([start, end], i) => {
         section.style.setProperty(`--p${i + 1}`, String(clamp01((progress - start) / (end - start))));
       });

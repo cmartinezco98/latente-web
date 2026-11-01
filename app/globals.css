@@ -864,10 +864,6 @@ main:has(.about-intro) + .site-footer, main:has(.home-dark-zone) + .site-footer 
 .about-hero__photo-wrap {
   position: relative;
   width: min(100%, 420px);
-  /* Starts small and grows toward the viewer as the hero pins; the lavender
-     block scales with it so the offset stays aligned. */
-  transform: scale(calc(0.82 + 0.18 * var(--pvid, 1)));
-  will-change: transform;
 }
 .about-hero__photo-bg {
   position: absolute; top: calc(-1 * var(--space-4)); left: calc(-1 * var(--space-4));
