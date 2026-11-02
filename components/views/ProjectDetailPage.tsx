@@ -79,7 +79,8 @@ function MosaicBlock({ images, aspects }: { images: string[]; aspects?: string[]
 }
 
 function isVideo(src: string) {
-  return src.toLowerCase().endsWith('.mp4');
+  // Blob URLs may carry a query string; inspect the pathname only.
+  return src.split(/[?#]/)[0].toLowerCase().endsWith('.mp4');
 }
 
 // Column widths for multi-image blocks. Numbers are read as fr proportions,
@@ -239,7 +240,7 @@ export default function ProjectDetailPage({ lang, project, onBack }: ProjectDeta
           if (block.type === 'carousel') {
             const loop = [...block.images, ...block.images];
             return (
-              <div key={i} className="proj__carousel" style={block.bg ? { backgroundImage: `url(${block.bg})` } : undefined}>
+              <div key={i} className="proj__carousel" style={block.bg ? { backgroundImage: `url("${block.bg}")` } : undefined}>
                 <div className="proj__carousel-track">
                   {loop.map((img, gi) => (
                     // eslint-disable-next-line @next/next/no-img-element

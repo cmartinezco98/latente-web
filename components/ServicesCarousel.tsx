@@ -1,8 +1,9 @@
 'use client';
 
 import Image from 'next/image';
+import { assetUrl } from '@/lib/assets';
 
-const IMAGES = [
+const RAW_IMAGES = [
   { src: '/assets/servicios/carrusel/1.webp',  w: 1322, h: 620 },
   { src: '/assets/servicios/carrusel/2.webp',  w: 659,  h: 960 },
   { src: '/assets/servicios/carrusel/3.webp',  w: 653,  h: 816 },
@@ -22,6 +23,8 @@ const IMAGES = [
   { src: '/assets/servicios/carrusel/17.webp', w: 651,  h: 851 },
   { src: '/assets/servicios/carrusel/18.webp', w: 1323, h: 960 },
 ];
+
+const IMAGES = RAW_IMAGES.map((img) => ({ ...img, src: assetUrl(img.src) }));
 
 export default function ServicesCarousel() {
   const reel = [...IMAGES, ...IMAGES];

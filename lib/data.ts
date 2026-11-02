@@ -1,4 +1,5 @@
 import type { Project, ServiceItem, QAItem } from './types';
+import { withAssetUrls } from './assets';
 
 export const COPY = {
   es: {
@@ -564,7 +565,7 @@ export const DIAL_CODES = [
   { code: '+33',  country: 'FR' },
 ] as const;
 
-export const PROJECTS: Project[] = [
+const PROJECTS_RAW: Project[] = [
   {
     id: 'entre-nubes',
     title:     { es: 'Entre nubes y eucaliptos', en: 'Entre nubes y eucaliptos' },
@@ -1524,4 +1525,8 @@ export const PROJECTS: Project[] = [
     },
   },
 ];
+
+// Resolve every '/assets/...' string to its Blob URL (or leave it local when
+// no base is configured) once, instead of at each render site.
+export const PROJECTS = withAssetUrls(PROJECTS_RAW);
 

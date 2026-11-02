@@ -43,6 +43,10 @@ id_rsa*
 *.[jJ][pP][gG]
 *.[jJ][pP][eE][gG]
 
+# media is served from Vercel Blob; keep local copies out of git
+# (upload with: npm run assets:upload)
+public/assets/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

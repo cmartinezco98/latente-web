@@ -1,0 +1,2 @@
+# Media is served from Vercel Blob, not bundled with the deployment.
+public/assets/

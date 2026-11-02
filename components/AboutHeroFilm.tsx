@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { COPY } from '@/lib/data';
+import { assetUrl } from '@/lib/assets';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 interface AboutHeroFilmProps {
   lang: Lang;
 }
 
-const VIDEO_SRC = '/assets/nosotros/intro-latente-web-comprimido.mp4';
+const VIDEO_SRC = assetUrl('/assets/nosotros/intro-latente-web-comprimido.mp4');
 
 export default function AboutHeroFilm({ lang }: AboutHeroFilmProps) {
   const t = COPY[lang].about;

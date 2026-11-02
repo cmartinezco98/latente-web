@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import type { Lang, Route, Project } from '@/lib/types';
 import { COPY } from '@/lib/data';
+import { assetUrl } from '@/lib/assets';
 import { useHeroScroll } from '@/hooks/useHeroScroll';
 import { useInView } from '@/hooks/useInView';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -71,10 +72,10 @@ export default function HomePage({ lang, setRoute }: HomePageProps) {
                 loop
                 playsInline
                 preload="auto"
-                poster={isMobile ? undefined : '/assets/home/cabecera-prov.webp'}
+                poster={isMobile ? undefined : assetUrl('/assets/home/cabecera-prov.webp')}
                 aria-label="Latente studio"
               >
-                <source src={isMobile ? '/assets/home/cabecera-movil.mp4' : '/assets/home/cabecera.mp4'} type="video/mp4" />
+                <source src={isMobile ? assetUrl('/assets/home/cabecera-movil.mp4') : assetUrl('/assets/home/cabecera.mp4')} type="video/mp4" />
               </video>
             )}
           </div>
@@ -92,7 +93,7 @@ export default function HomePage({ lang, setRoute }: HomePageProps) {
             }}
           >
             <Image
-              src="/assets/logo-horizontal-blanco.svg"
+              src={assetUrl('/assets/logo-horizontal-blanco.svg')}
               alt="Latente studio"
               width={720}
               height={162}
@@ -133,7 +134,7 @@ export default function HomePage({ lang, setRoute }: HomePageProps) {
               preload="auto"
               aria-label="Latente — intro"
             >
-              <source src={isMobile ? '/assets/home/home-movil.mp4' : '/assets/home/home.mp4'} type="video/mp4" />
+              <source src={isMobile ? assetUrl('/assets/home/home-movil.mp4') : assetUrl('/assets/home/home.mp4')} type="video/mp4" />
             </video>
           )}
         </div>

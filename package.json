@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "assets:upload": "node --env-file=.env.local scripts/upload-assets.mjs"
   },
   "dependencies": {
     "googleapis": "^144.0.0",
@@ -17,6 +18,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vercel/blob": "^2.8.2",
     "typescript": "^5"
   }
 }
