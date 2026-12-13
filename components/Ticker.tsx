@@ -19,7 +19,7 @@ export default function Ticker({ items, accent = false, dark = false }: TickerPr
         {reel.map((item, i) => (
           <span key={i} className="ticker__item">
             <span>{item}</span>
-            <span className="ticker__dot">✦</span>
+            <span className="ticker__dot">•</span>
           </span>
         ))}
       </div>

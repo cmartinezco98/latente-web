@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { COPY, DIAL_CODES } from '@/lib/data';
 import FaceMascot from '@/components/FaceMascot';
+import { useReveal } from '@/hooks/useReveal';
 
 interface ContactPageProps {
   lang: Lang;
@@ -153,23 +154,25 @@ export default function ContactPage({ lang }: ContactPageProps) {
     }
   };
 
+  const revealRef = useReveal();
+
   return (
-    <div className="route-enter">
+    <div className="route-enter" ref={revealRef}>
       <section className="contact container">
         <div className="contact-hero">
-          <div className="contact-hero__card">
+          <div className="contact-hero__card" data-reveal style={{ '--d': '0ms' } as React.CSSProperties}>
             <span className="contact-hero__face" aria-hidden="true">
               <FaceMascot size={360} color="#FFFFFF" />
             </span>
-            <h1 className="contact-hero__title">{t.heroTitle}</h1>
-            <p className="contact-hero__sub">{t.sub}</p>
-            <div className="contact-hero__cta">
+            <h1 className="contact-hero__title" data-reveal style={{ '--d': '250ms' } as React.CSSProperties}>{t.heroTitle}</h1>
+            <p className="contact-hero__sub" data-reveal style={{ '--d': '380ms' } as React.CSSProperties}>{t.sub}</p>
+            <div className="contact-hero__cta" data-reveal style={{ '--d': '500ms' } as React.CSSProperties}>
               <button type="button" className="contact-hero__btn" onClick={goToForm}>{t.heroCta}</button>
               <button type="button" className="contact-hero__arrow" onClick={goToForm} aria-label={t.heroCta}>↓</button>
             </div>
           </div>
 
-          <div className="contact-hero__cal">
+          <div className="contact-hero__cal" data-reveal style={{ '--d': '180ms' } as React.CSSProperties}>
             <div className="contact-hero__cal-head">
               <h2 className="contact-hero__cal-title">{t.titleA} {t.titleB}</h2>
               <div className="cal-nav">
@@ -274,13 +277,13 @@ export default function ContactPage({ lang }: ContactPageProps) {
         </div>
 
         <div className="contact__row" id="contact-form">
-          <h2 className="contact__form-title">{t.heroCta}</h2>
+          <h2 className="contact__form-title" data-reveal style={{ '--d': '0ms' } as React.CSSProperties}>{t.heroCta}</h2>
           <form className="contact__form" onSubmit={submit}>
-            <div className="contact__form-pair">
+            <div className="contact__form-pair" data-reveal style={{ '--d': '120ms' } as React.CSSProperties}>
               <input className="field" type="text" placeholder={t.form.name} aria-label={t.form.name} required value={form.name} onChange={set('name')} />
               <input className="field" type="text" placeholder={t.form.lastName} aria-label={t.form.lastName} required value={form.lastName} onChange={set('lastName')} />
             </div>
-            <div className="contact__form-pair">
+            <div className="contact__form-pair" data-reveal style={{ '--d': '240ms' } as React.CSSProperties}>
               <div className="field-phone">
                 <select className="field" aria-label={t.form.dialCode} value={form.dialCode} onChange={set('dialCode')}>
                   {DIAL_CODES.map((d) => (
@@ -291,15 +294,15 @@ export default function ContactPage({ lang }: ContactPageProps) {
               </div>
               <input className="field" type="email" placeholder={t.form.email} aria-label={t.form.email} required value={form.email} onChange={set('email')} />
             </div>
-            <select className="field" aria-label={t.form.service} value={form.service} onChange={set('service')}>
+            <select data-reveal style={{ '--d': '360ms' } as React.CSSProperties} className="field" aria-label={t.form.service} value={form.service} onChange={set('service')}>
               <option value="">{t.form.service}</option>
               {services.map((sv) => (
                 <option key={sv.id} value={sv.id}>{sv.t}</option>
               ))}
             </select>
-            <textarea className="field" placeholder={t.form.message} aria-label={t.form.message} required rows={5} value={form.message} onChange={set('message')} />
-            <p className="t-muted" style={{ fontSize: 12 }}>{t.form.requiredHint}</p>
-            <button type="submit" className="contact__send" disabled={status === 'sending' || status === 'sent'}>
+            <textarea data-reveal style={{ '--d': '480ms' } as React.CSSProperties} className="field" placeholder={t.form.message} aria-label={t.form.message} required rows={5} value={form.message} onChange={set('message')} />
+            <p className="t-muted" data-reveal style={{ fontSize: 12, '--d': '540ms' } as React.CSSProperties}>{t.form.requiredHint}</p>
+            <button type="submit" className="contact__send" data-reveal style={{ '--d': '600ms' } as React.CSSProperties} disabled={status === 'sending' || status === 'sent'}>
               {(status === 'idle' || status === 'error' || status === 'invalid') && `${t.form.send} →`}
               {status === 'sending' && t.form.sending}
               {status === 'sent'    && `✓ ${t.form.sent}`}
