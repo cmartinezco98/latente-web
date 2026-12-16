@@ -3,12 +3,12 @@
 import { useState } from 'react';
 import type { Lang, Route } from '@/lib/types';
 import { COPY } from '@/lib/data';
-import GlossaryTerm from '@/components/GlossaryTerm';
-import ServicesCarousel from '@/components/ServicesCarousel';
+import ServiceStack from '@/components/ServiceStack';
 
 interface ServicesPageProps {
   lang: Lang;
   setRoute: (r: Route) => void;
+  onOpenProject?: (id: string) => void;
 }
 
 const CARD_COLORS = [
@@ -17,7 +17,7 @@ const CARD_COLORS = [
   { bg: 'var(--lavender-soft)', fg: 'var(--ink)' }, // lila
 ];
 
-export default function ServicesPage({ lang, setRoute }: ServicesPageProps) {
+export default function ServicesPage({ lang, setRoute, onOpenProject }: ServicesPageProps) {
   const t = COPY[lang].services;
   const [openIds, setOpenIds] = useState<Set<string>>(new Set());
 
@@ -36,63 +36,35 @@ export default function ServicesPage({ lang, setRoute }: ServicesPageProps) {
           <h1 className="t-h1" style={{ fontSize: 'clamp(34px, 4vw, 60px)', fontWeight: 700 }}>{t.headLine}</h1>
         </div>
 
-        <div className="services__grid">
-          {t.items.map((s, i) => {
-            const { bg, fg } = CARD_COLORS[i % CARD_COLORS.length];
-            const isOpen = openIds.has(s.id);
-            return (
-              <article key={s.id} className={`svc-card${isOpen ? ' is-open' : ''}`}>
-                <button
-                  className="svc-card__head"
-                  style={{ background: bg, color: fg }}
-                  onClick={() => toggle(s.id)}
-                  aria-expanded={isOpen}
-                >
-                  <span className="svc-card__num">{s.n}</span>
-                  <h3 className="svc-card__title">{s.t}</h3>
-                  <span className="svc-card__toggle" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                      <path d="M4 7l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </button>
-                <div className="svc-card__panel">
-                  <div className="svc-card__panel-inner">
-                    <div className="svc-card__body">
-                      <p className="svc-card__desc">
-                        {s.intro
-                          ? s.intro.map((seg, gi) =>
-                              typeof seg === 'string'
-                                ? <span key={gi}>{seg}</span>
-                                : <GlossaryTerm key={gi} term={seg.term} definition={s.glossary?.[seg.term] ?? ''} tipBg={bg} tipFg={fg} />
-                            )
-                          : s.d}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        <ServicesCarousel />
-
-        <div className="services__cta">
-          <p className="services__cta-line">
-            {lang === 'es' ? 'Si tienes una idea,' : 'If you have an idea,'}
-            <span className="services__cta-line2">
-              {lang === 'es' ? 'HAGÁMOSLA' : "LET'S MAKE IT"}
-              <span className="services__cta-brand">Latente</span>
-            </span>
-          </p>
-          <button
-            className="services__cta-btn"
-            onClick={() => { setRoute('contact'); window.scrollTo({ top: 0 }); }}
-          >
-            {t.ctaButton} →
-          </button>
-        </div>
+        <ServiceStack
+          items={t.items}
+          lang={lang}
+          onOpenProject={onOpenProject}
+          endCard={(
+          <div className="svc-cta">
+            <p className="svc-cta__line">
+              <span className="svc-cta__small">{lang === 'es' ? 'Si tienes una idea,' : 'If you have an idea,'}</span>
+              <span className="svc-cta__big">
+                {lang === 'es' ? 'hagámosla' : "let's make it"}
+                <em className="svc-cta__word">{lang === 'es' ? 'latente' : 'latent'}</em>
+              </span>
+            </p>
+            <button
+              className="svc-cta__sticker"
+              onClick={() => { setRoute('contact'); window.scrollTo({ top: 0 }); }}
+              aria-label={t.ctaButton}
+            >
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <defs><path id="svc-cta-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
+                <text><textPath href="#svc-cta-ring" startOffset="0" textLength="458" lengthAdjust="spacingAndGlyphs">
+                  {`${t.ctaButton.toUpperCase()} · ${t.ctaButton.toUpperCase()} · `}
+                </textPath></text>
+              </svg>
+              <span className="svc-cta__arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+          )}
+        />
       </section>
     </div>
   );

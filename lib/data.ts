@@ -213,7 +213,7 @@ export const COPY = {
       eyebrow:       'Contacto',
       titleA:        'Agenda',
       titleB:        'tu cita.',
-      heroTitle:     'Hagamos tu proyecto Latente.',
+      heroTitle:     'Hagamos tu\u00A0proyecto Latente.',   // \u00A0 keeps "tu proyecto" together
       heroCta:       'Déjanos tus datos',
       sub:           'Cuéntanos del proyecto. Respondemos en menos de 48 horas hábiles.',
       legal: {
@@ -1057,6 +1057,13 @@ export const PROJECTS: Project[] = [
       },
       blocks: [
         { type: 'full', images: ['/assets/portfolio/mieliflora/1.webp'], aspect: '1325/1193' },
+        { type: 'quadStack', images: [
+            '/assets/portfolio/mieliflora/9.mp4',
+            '/assets/portfolio/mieliflora/10.webp',
+            '/assets/portfolio/mieliflora/11.webp',
+            '/assets/portfolio/mieliflora/12.webp',
+            '/assets/portfolio/mieliflora/13.webp',
+          ], aspects: ['1440/2560', '365/462', '2430/3038', '2430/3038', '366/459'] },
         { type: 'triple', images: [
             '/assets/portfolio/mieliflora/2.webp',
             '/assets/portfolio/mieliflora/3.webp',
@@ -1068,13 +1075,6 @@ export const PROJECTS: Project[] = [
             '/assets/portfolio/mieliflora/7.webp',
           ], aspects: ['421/526', '422/527', '421/526'] },
         { type: 'full', images: ['/assets/portfolio/mieliflora/8.webp'], aspect: '1327/1194' },
-        { type: 'quadStack', images: [
-            '/assets/portfolio/mieliflora/9.mp4',
-            '/assets/portfolio/mieliflora/10.webp',
-            '/assets/portfolio/mieliflora/11.webp',
-            '/assets/portfolio/mieliflora/12.webp',
-            '/assets/portfolio/mieliflora/13.webp',
-          ], aspects: ['1440/2560', '365/462', '2430/3038', '2430/3038', '366/459'] },
       ],
     },
   },

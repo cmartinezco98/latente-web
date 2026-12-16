@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import type { Lang, Route } from '@/lib/types';
 import { PROJECTS } from '@/lib/data';
 import Header from '@/components/Header';
+import Loader from '@/components/Loader';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
@@ -41,6 +42,10 @@ export default function SPA() {
 
   // Initialise from hash + localStorage on mount
   useEffect(() => {
+    // always open at the top (the browser would otherwise restore an old scroll position,
+    // landing in the middle of a page)
+    try { history.scrollRestoration = 'manual'; } catch {}
+    window.scrollTo(0, 0);
     const parsed = parseHash();
     setRouteState(parsed.route);
     setProjectId(parsed.projectId);
@@ -88,14 +93,15 @@ export default function SPA() {
 
   return (
     <>
-      <Header route={route} setRoute={setRoute} lang={lang} setLang={setLang} />
+      <Loader />
+      <Header route={route} setRoute={setRoute} lang={lang} setLang={setLang} dark={route === 'work' && !!activeProject} />
       <main key={`${route}-${projectId ?? ''}`}>
         <Suspense fallback={<ViewFallback lang={lang} />}>
-          {route === 'home'     && <HomePage    lang={lang} setRoute={setRoute} projects={PROJECTS} />}
+          {route === 'home'     && <HomePage    lang={lang} setRoute={setRoute} projects={PROJECTS} onOpenProject={openProject} />}
           {route === 'work' && activeProject   && <ProjectDetailPage lang={lang} project={activeProject} onBack={closeProject} />}
           {route === 'work' && !activeProject  && <PortfolioPage lang={lang} projects={PROJECTS} onOpenProject={openProject} />}
-          {route === 'services' && <ServicesPage  lang={lang} setRoute={setRoute} />}
-          {route === 'about'    && <AboutPage    lang={lang} />}
+          {route === 'services' && <ServicesPage  lang={lang} setRoute={setRoute} onOpenProject={openProject} />}
+          {route === 'about'    && <AboutPage    lang={lang} setRoute={setRoute} />}
           {route === 'contact'  && <ContactPage  lang={lang} />}
         </Suspense>
       </main>

@@ -1,7 +1,8 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import SoundVideo from '@/components/SoundVideo';
 import type { Lang, Project } from '@/lib/types';
 
 interface ProjectDetailPageProps {
@@ -92,7 +93,7 @@ function blockColumns(cols?: (number | string)[]): { gridTemplateColumns: string
   };
 }
 
-function QuadStackBlock({ images, aspects }: { images: string[]; aspects?: string[] }) {
+function QuadStackBlock({ images, aspects, lang }: { images: string[]; aspects?: string[]; lang: Lang }) {
   const [tall, a, b, c, d] = images;
   const [aTall, aA, aB, aC, aD] = aspects ?? [];
   const rTall = ratioOf(aTall);
@@ -118,7 +119,7 @@ function QuadStackBlock({ images, aspects }: { images: string[]; aspects?: strin
     <div className="proj__block-mosaic3" style={{ gridTemplateColumns: `${w1}fr 1fr` }}>
       <div className="proj__mosaic-item" style={aTall ? { aspectRatio: aTall } : undefined}>
         {isVideo(tall) ? (
-          <video className="proj__mosaic-video" src={tall} autoPlay muted loop playsInline />
+          <SoundVideo className="proj__mosaic-video" src={tall} lang={lang} />
         ) : (
           <Image src={tall} alt="" fill sizes="(max-width: 820px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
         )}
@@ -180,10 +181,30 @@ function DuoStackBlock({ images, aspects, reverse }: { images: string[]; aspects
 
 export default function ProjectDetailPage({ lang, project, onBack }: ProjectDetailPageProps) {
   const detail = project.detail;
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // images and texts of the project appear as they scroll into view (staggered per row)
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const sel = '.proj__paragraphs p, .proj__block-full, .proj__block-item, .proj__mosaic-item, .proj__carousel, .proj__mosaic-video';
+    const els = Array.from(root.querySelectorAll<HTMLElement>(sel)).filter((el) => !el.closest('.proj__block-full video') );
+    els.forEach((el) => {
+      el.classList.add('pr');
+      const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.classList.contains('pr') || c.matches(sel)) : [];
+      el.style.setProperty('--d', `${Math.max(0, sibs.indexOf(el)) * 120}ms`);
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [project.id]);
+
   if (!detail) return null;
 
   return (
-    <div className="route-enter proj">
+    <div className="route-enter proj" ref={rootRef} key={project.id}>
       {!project.hideHero && (
         <div className="proj__hero">
           <Image
@@ -200,7 +221,12 @@ export default function ProjectDetailPage({ lang, project, onBack }: ProjectDeta
       <section className="proj__intro container">
         <div className="proj__intro-head">
           <button className="proj__back" onClick={onBack}>← {lang === 'es' ? 'Portafolio' : 'Portfolio'}</button>
-          <h1 className="proj__title">{project.title[lang]}</h1>
+          <h1 className="proj__title">
+            {/* the name rises word by word out of a mask */}
+            {project.title[lang].split(' ').map((w, k) => (
+              <span key={k} className="pt-w" style={{ '--k': k } as React.CSSProperties}><span>{w}</span></span>
+            ))}
+          </h1>
           <div className="proj__tags">
             {project.catsLabel[lang].split(' · ').map((label, i) => {
               const color = CATEGORY_COLORS[project.cats[i]];
@@ -208,7 +234,7 @@ export default function ProjectDetailPage({ lang, project, onBack }: ProjectDeta
                 <span
                   key={label}
                   className="proj__tag"
-                  style={color ? ({ '--tag-color': color } as React.CSSProperties) : undefined}
+                  style={{ ...(color ? { '--tag-color': color } : {}), '--k': i } as React.CSSProperties}
                 >
                   {label}
                 </span>
@@ -229,7 +255,7 @@ export default function ProjectDetailPage({ lang, project, onBack }: ProjectDeta
             return (
               <div key={i} className="proj__block-full" style={block.aspect ? { aspectRatio: block.aspect } : undefined}>
                 {isVideo(block.images[0]) ? (
-                  <video className="proj__mosaic-video" src={block.images[0]} autoPlay muted loop playsInline />
+                  <SoundVideo className="proj__mosaic-video" src={block.images[0]} lang={lang} />
                 ) : (
                   <Image src={block.images[0]} alt="" fill sizes="(max-width: 820px) 100vw, 1200px" style={{ objectFit: 'cover' }} />
                 )}
@@ -256,7 +282,7 @@ export default function ProjectDetailPage({ lang, project, onBack }: ProjectDeta
             return <DuoStackBlock key={i} images={block.images} aspects={block.aspects} reverse={block.reverse} />;
           }
           if (block.type === 'quadStack') {
-            return <QuadStackBlock key={i} images={block.images} aspects={block.aspects} />;
+            return <QuadStackBlock key={i} images={block.images} aspects={block.aspects} lang={lang} />;
           }
           if (block.type === 'strip') {
             return (
