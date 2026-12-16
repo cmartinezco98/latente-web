@@ -25,13 +25,19 @@ function LegalConsent({
   legal,
   consent,
   onChange,
+  revealDelay,
 }: {
   legal: LegalCopy;
   consent: Consent;
   onChange: (next: Consent) => void;
+  revealDelay?: number;
 }) {
   return (
-    <div className="consent">
+    <div
+      className="consent"
+      {...(revealDelay !== undefined ? { 'data-reveal': true } : {})}
+      style={revealDelay !== undefined ? ({ '--d': `${revealDelay}ms` } as React.CSSProperties) : undefined}
+    >
       <label className="consent__item">
         <input
           type="checkbox"
@@ -355,7 +361,7 @@ export default function ContactPage({ lang }: ContactPageProps) {
               ))}
             </select>
             <textarea data-reveal style={{ '--d': '480ms' } as React.CSSProperties} className="field" placeholder={t.form.message} aria-label={t.form.message} required rows={5} value={form.message} onChange={set('message')} />
-            <LegalConsent legal={t.legal} consent={formConsent} onChange={setFormConsent} />
+            <LegalConsent legal={t.legal} consent={formConsent} onChange={setFormConsent} revealDelay={510} />
             <p className="t-muted" data-reveal style={{ fontSize: 12, '--d': '540ms' } as React.CSSProperties}>{t.form.requiredHint}</p>
             <button type="submit" className="contact__send" data-reveal style={{ '--d': '600ms' } as React.CSSProperties} disabled={status === 'sending' || status === 'sent'}>
               {(status === 'idle' || status === 'error' || status === 'invalid') && `${t.form.send} →`}
