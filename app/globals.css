@@ -1356,7 +1356,10 @@ select.field { -webkit-appearance: none; appearance: none; cursor: pointer; }
 .home-cards__tagline span { display: inline-block; white-space: pre; }
 .home-cards__cols {
   --gap: 10px; --cw: calc((100vw - 3 * var(--gap)) / 3.85);
-  position: absolute; top: 0; left: 0; bottom: 0; width: max-content; z-index: 2;
+  position: absolute; top: 0; left: 0; bottom: 0; z-index: 2;
+  /* explicit width: WebKit inflates max-content to the cards' intrinsic image size,
+     which made the horizontal pan push the whole wall off screen on mobile */
+  width: calc(var(--cols) * var(--cw) + (var(--cols) - 1) * var(--gap));
   display: flex; align-items: flex-start; gap: var(--gap);
   will-change: transform;
   pointer-events: none;
